@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alfabetización en IA desde la Primera Infancia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3a86ff;
+            --secondary: #8338ec;
+            --accent: #ffbe0b;
+            --light-bg: #f8f9ff;
+            --dark-text: #1e1e2d;
+            --medium-text: #495057;
+            --light-text: #f8f9fa;
+            --white: #ffffff;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark-text);
+            background-color: var(--light-bg);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--light-text);
+            padding: 2rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            z-index: 0;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, rgba(255,255,255,0.2), rgba(255,255,255,0));
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+        }
+        
+        /* Visual Summary Section */
+        .visual-summary {
+            background-color: var(--white);
+            padding: 4rem 0;
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--secondary);
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+        
+        .infographic-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+            position: relative;
+        }
+        
+        .infographic-step {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            padding: 2rem;
+            margin: 1rem;
+            border-radius: var(--border-radius);
+            background: var(--white);
+            box-shadow: var(--shadow);
+            position: relative;
+            z-index: 2;
+            transition: var(--transition);
+        }
+        
+        .infographic-step:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .step-number {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 0 auto 1.5rem;
+            position: relative;
+        }
+        
+        .step-number::after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: var(--secondary);
+            opacity: 0.2;
+            z-index: -1;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(0.9); opacity: 0.7; }
+            70% { transform: scale(1.1); opacity: 0.3; }
+            100% { transform: scale(0.9); opacity: 0.7; }
+        }
+        
+        .step-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+        
+        /* Problem Section */
+        .problem-section {
+            padding: 5rem 0;
+            background-color: var(--white);
+        }
+        
+        .problem-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        
+        .problem-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .problem-image {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .image-placeholder {
+            width: 100%;
+            max-width: 450px;
+            height: 350px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: var(--border-radius);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.5rem;
+            text-align: center;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .image-placeholder::before {
+            content: "👦 🤖 💬";
+            font-size: 5rem;
+            position: absolute;
+            opacity: 0.2;
+        }
+        
+        .problem-text h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+        }
+        
+        .problem-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        
+        /* Arguments Section */
+        .arguments-section {
+            padding: 5rem 0;
+            background-color: var(--light-bg);
+        }
+        
+        .arguments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+        
+        .argument-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .argument-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--primary);
+            z-index: 1;
+        }
+        
+        .argument-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+        }
+        
+        .argument-card:nth-child(2)::before {
+            background: var(--secondary);
+        }
+        
+        .argument-card:nth-child(3)::before {
+            background: var(--accent);
+        }
+        
+        .card-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .argument-card:nth-child(2) .card-icon {
+            color: var(--secondary);
+        }
+        
+        .argument-card:nth-child(3) .card-icon {
+            color: var(--accent);
+        }
+        
+        .argument-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.2rem;
+            color: var(--dark-text);
+        }
+        
+        /* Interactive Section */
+        .interactive-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, var(--secondary), #4a00e0);
+            color: var(--light-text);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .interactive-section::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0) 70%);
+            z-index: 0;
+        }
+        
+        .interactive-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .interactive-content h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .tabs-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            padding: 0.8rem 1.8rem;
+            margin: 0.5rem;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            min-width: 150px;
+        }
+        
+        .tab-btn:hover, .tab-btn.active {
+            background: white;
+            color: var(--secondary);
+        }
+        
+        .tab-content {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            text-align: center;
+            min-height: 300px;
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .age-group {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, var(--accent), var(--primary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: block;
+        }
+        
+        .activity-list {
+            text-align: left;
+            margin-top: 1.5rem;
+            padding-left: 1.5rem;
+        }
+        
+        .activity-list li {
+            margin-bottom: 0.8rem;
+            font-size: 1.15rem;
+        }
+        
+        /* Implications Section */
+        .implications-section {
+            padding: 5rem 0;
+            background-color: var(--white);
+        }
+        
+        .implications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+        
+        .implication-card {
+            text-align: center;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            background: var(--light-bg);
+            transition: var(--transition);
+        }
+        
+        .implication-card:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-5px);
+        }
+        
+        .implication-card:hover h3 {
+            color: white;
+        }
+        
+        .implication-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+        }
+        
+        .implication-card:hover .implication-icon {
+            color: white;
+        }
+        
+        .implication-card h3 {
+            font-size: 1.7rem;
+            margin-bottom: 1rem;
+            color: var(--dark-text);
+            transition: var(--transition);
+        }
+        
+        /* Conclusion Section */
+        .conclusion-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, var(--primary), #0d47a1);
+            color: var(--light-text);
+            text-align: center;
+        }
+        
+        .conclusion-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .conclusion-content h2 {
+            font-size: 2.8rem;
+            margin-bottom: 2rem;
+        }
+        
+        .conclusion-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--dark-text);
+            font-weight: 700;
+            font-size: 1.2rem;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            border: 2px solid var(--accent);
+        }
+        
+        .cta-button:hover {
+            background: transparent;
+            color: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        }
+        
+        /* Citation Section */
+        .citation-section {
+            padding: 3rem 0;
+            background-color: var(--light-bg);
+            text-align: center;
+            font-style: italic;
+            font-size: 1.1rem;
+            color: var(--medium-text);
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-text);
+            color: rgba(255, 255, 255, 0.7);
+            text-align: center;
+            padding: 2rem 0;
+            font-size: 0.95rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            .subtitle {
+                font-size: 1.3rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .problem-content {
+                flex-direction: column;
+            }
+            
+            .infographic-step {
+                min-width: 100%;
+            }
+            
+            .tabs-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .tab-btn {
+                width: 90%;
+                margin: 0.5rem 0;
+            }
+            
+            .age-group {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.3rem;
+            }
+            
+            .subtitle {
+                font-size: 1.15rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .step-number {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+            
+            .card-icon, .implication-icon {
+                font-size: 2.5rem;
+            }
+            
+            .age-group {
+                font-size: 2.3rem;
+            }
+            
+            .conclusion-content h2 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container header-content">
+            <h1>Por Qué la Alfabetización en IA Debe Comenzar Antes del Jardín de Infantes</h1>
+            <p class="subtitle">Preparando a los niños para un mundo impulsado por la inteligencia artificial, <span class="highlight">desde los primeros años de vida</span></p>
+        </div>
+    </header>
+
+    <!-- Visual Summary Section -->
+    <section class="visual-summary">
+        <div class="container">
+            <h2 class="section-title">Resumen Visual</h2>
+            <div class="infographic-container">
+                <div class="infographic-step">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">Exposición Temprana</h3>
+                    <p>Los niños interactúan con sistemas de IA desde los 2 años: asistentes de voz, recomendaciones en YouTube Kids, juguetes inteligentes y algoritmos de redes sociales.</p>
+                </div>
+                <div class="infographic-step">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">Brecha de Comprensión</h3>
+                    <p>Sin educación sobre IA, los niños desarrollan una relación pasiva con la tecnología, sin entender cómo toma decisiones ni reconocer sus sesgos inherentes.</p>
+                </div>
+                <div class="infographic-step">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">Alfabetización en IA</h3>
+                    <p>A través de actividades lúdicas y adaptadas a su desarrollo, los niños pueden aprender conceptos fundamentales de IA que fomentan el pensamiento crítico y la creatividad.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem-section">
+        <div class="container">
+            <h2 class="section-title">El Problema</h2>
+            <div class="problem-content">
+                <div class="problem-text">
+                    <h2>Niños en un Mundo de IA sin Brújula</h2>
+                    <p>Hoy en día, los niños pequeños crecen rodeados de dispositivos con inteligencia artificial: asistentes de voz como Alexa y Siri, recomendaciones personalizadas en plataformas infantiles, juguetes conectados y algoritmos que determinan qué contenido ven.</p>
+                    <p>Sin embargo, no reciben ninguna educación sobre cómo funciona esta tecnología. Esta brecha convierte a los niños en consumidores pasivos y vulnerables a los sesgos algorítmicos, la manipulación y una comprensión mágica (en lugar de crítica) de la tecnología.</p>
+                    <p>La investigación muestra que para cuando los niños entran al jardín de infantes, ya han acumulado cientos de horas de interacción con sistemas de IA, sin haber desarrollado las habilidades para cuestionarlos, entender sus limitaciones o imaginar cómo podrían crear con ellos.</p>
+                </div>
+                <div class="problem-image">
+                    <div class="image-placeholder">
+                        Interacción niño-IA: Un niño pequeño hablando con un dispositivo de voz mientras una representación visual de datos fluye entre ellos
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Arguments Section -->
+    <section class="arguments-section">
+        <div class="container">
+            <h2 class="section-title">Argumentos Clave</h2>
+            <div class="arguments-grid">
+                <div class="argument-card">
+                    <div class="card-icon">🧠</div>
+                    <h3>Desarrollo Cognitivo Temprano</h3>
+                    <p>Los neurocientíficos confirman que los primeros cinco años son críticos para el desarrollo cerebral. Introducir conceptos de IA durante esta etapa aprovecha la neuroplasticidad natural y establece fundamentos para el pensamiento computacional.</p>
+                </div>
+                <div class="argument-card">
+                    <div class="card-icon">🎲</div>
+                    <h3>Aprendizaje a Través del Juego</h3>
+                    <p>La alfabetización en IA para niños pequeños no implica pantallas ni codificación. Se enseña mediante juegos físicos: clasificar objetos (reconocimiento de patrones), "entrenar" a un adulto para hacer una tarea (aprendizaje automático), o cuentos sobre cómo "piensan" las máquinas.</p>
+                </div>
+                <div class="argument-card">
+                    <div class="card-icon">⚖️</div>
+                    <h3>Equidad y Ética desde el Inicio</h3>
+                    <p>Introducir la alfabetización en IA en la primera infancia ayuda a reducir la brecha digital. Los niños de todas las condiciones socioeconómicas pueden aprender estos conceptos básicos, preparándolos para ser creadores críticos en lugar de simples consumidores de tecnología.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Section -->
+    <section class="interactive-section">
+        <div class="container interactive-content">
+            <h2>Actividades por Grupo de Edad</h2>
+            <div class="tabs-container">
+                <button class="tab-btn active" data-tab="age-2-3">2-3 Años</button>
+                <button class="tab-btn" data-tab="age-3-4">3-4 Años</button>
+                <button class="tab-btn" data-tab="age-4-5">4-5 Años</button>
+            </div>
+            <div class="tab-content active" id="age-2-3">
+                <span class="age-group">2-3 Años</span>
+                <p>Actividades sensoriales y de clasificación básica</p>
+                <ul class="activity-list">
+                    <li>🔍 <strong>Juego de clasificación:</strong> Separar juguetes por color, forma o tamaño para introducir el concepto de reconocimiento de patrones.</li>
+                    <li>🤖 <strong>"Entrena" a un peluche:</strong> Enseñar a un osito de peluche a identificar objetos nombrándolos repetidamente, explicando que así "aprende".</li>
+                    <li>🎵 <strong>Respuesta musical:</strong> Usar un dispositivo de voz para pedir canciones, luego hablar sobre cómo "escucha" y "entiende" las palabras.</li>
+                </ul>
+            </div>
+            <div class="tab-content" id="age-3-4">
+                <span class="age-group">3-4 Años</span>
+                <p>Juegos de roles y reconocimiento de patrones más complejos</p>
+                <ul class="activity-list">
+                    <li>🔄 <strong>Bucle de retroalimentación:</strong> Jugar a seguir instrucciones simples ("si hago esto, tú haces esto") para entender causa y efecto.</li>
+                    <li>📚 <strong>Cuentos algorítmicos:</strong> Leer historias donde personajes siguen pasos secuenciales para resolver problemas, introduciendo el concepto de algoritmos.</li>
+                    <li>🎯 <strong>Juego de adivinanzas:</strong> "¿Qué animal soy?" para entender cómo las máquinas usan preguntas para reducir opciones (árboles de decisión).</li>
+                </ul>
+            </div>
+            <div class="tab-content" id="age-4-5">
+                <span class="age-group">4-5 Años</span>
+                <p>Introducción a conceptos de datos y toma de decisiones</p>
+                <ul class="activity-list">
+                    <li>📊 <strong>Encuestas simples:</strong> Preguntar a familiares sobre preferencias (helado favorito) y crear gráficos con bloques para entender cómo los datos informan decisiones.</li>
+                    <li>🧠 <strong>"Caja negra":</strong> Meter objetos en una caja y describirlos sin verlos, para entender cómo las IA hacen predicciones basadas en información limitada.</li>
+                    <li>💡 <strong>Diseño de soluciones:</strong> Identificar problemas cotidianos (un juguete que no alcanzan) y diseñar "soluciones con IA" imaginarias, fomentando la creatividad.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Implications Section -->
+    <section class="implications-section">
+        <div class="container">
+            <h2 class="section-title">Implicaciones</h2>
+            <div class="implications-grid">
+                <div class="implication-card">
+                    <div class="implication-icon">🚀</div>
+                    <h3>Futuro Laboral</h3>
+                    <p>Los niños alfabetizados en IA desde temprano desarrollarán habilidades para colaborar con tecnologías emergentes y crear soluciones innovadoras en sus futuras profesiones.</p>
+                </div>
+                <div class="implication-card">
+                    <div class="implication-icon">🌍</div>
+                    <h3>Ciudadanía Digital</h3>
+                    <p>Una comprensión temprana de los sesgos algorítmicos y la privacidad de datos crea ciudadanos más críticos y responsables en entornos digitales.</p>
+                </div>
+                <div class="implication-card">
+                    <div class="implication-icon">🤝</div>
+                    <h3>Equidad Social</h3>
+                    <p>Democratizar el acceso a la alfabetización en IA desde la primera infancia reduce brechas digitales y crea oportunidades para comunidades históricamente marginadas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusion Section -->
+    <section class="conclusion-section">
+        <div class="container conclusion-content">
+            <h2>Construyendo un Futuro con IA desde la Cuna</h2>
+            <p>La alfabetización en inteligencia artificial antes del jardín de infantes no es un lujo tecnológico, sino una necesidad educativa urgente. Al integrar estos conceptos de manera lúdica y significativa en los primeros años de vida, preparamos a los niños no solo para usar la tecnología, sino para entenderla, cuestionarla y transformarla.</p>
+            <p>Es momento de repensar la educación temprana para incluir la alfabetización en IA como un componente fundamental del desarrollo infantil en el siglo XXI.</p>
+            <a href="#" class="cta-button">Únete al Movimiento por la Alfabetización en IA</a>
+        </div>
+    </section>
+
+    <!-- Citation Section -->
+    <section class="citation-section">
+        <div class="container">
+            <p>Crockett, Z. (2023, 26 de octubre). Why AI literacy instruction needs to start before kindergarten. The 74 Million. https://www.the74million.org/zero2eight/why-ai-literacy-instruction-needs-to-start-before-kindergarten</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>Landing page educativa sobre alfabetización en inteligencia artificial para primera infancia | Basado en investigación de The 74 Million</p>
+        </div>
+    </footer>
+
+    <script>
+        // Tab functionality for the interactive section
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Remove active class from all buttons and contents
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    button.classList.add('active');
+                    
+                    // Show corresponding content
+                    const tabId = button.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // Add subtle animation to infographic steps on scroll
+            const infographicSteps = document.querySelectorAll('.infographic-step');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            infographicSteps.forEach(step => {
+                step.style.opacity = 0;
+                step.style.transform = 'translateY(20px)';
+                step.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(step);
+            });
+            
+            // Add hover effect to argument cards
+            const argumentCards = document.querySelectorAll('.argument-card');
+            argumentCards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.zIndex = '10';
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.zIndex = '1';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
